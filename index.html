@@ -348,6 +348,13 @@
               </svg>
               <span data-i18n="cta_instagram">Наши работы в Instagram</span>
             </a>
+            <a class="cta__button cta__button--channel" href="https://t.me/handyhome_remont" target="_blank" rel="noopener noreferrer">
+              <svg class="cta__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" fill="#29A9EA"/>
+                <path fill="#FFFFFF" d="M18.384 8.859 6.977 12.831c-.786.276-.775.679-.141.863l3.194.966.912 2.898c.145.462.29.71.57.71.267 0 .384-.127.529-.279l1.373-1.317 2.938 2.171c.541.323.93.157 1.067-.502l1.933-9.11c.202-.865-.312-1.243-.968-.995z"/>
+              </svg>
+              <span data-i18n="cta_channel">Наш Telegram-канал</span>
+            </a>
           </div>
         </div>
         <img class="hero__photo" src="images/living-room.jpg" alt="Гостиная после ремонта — пример работ HandyHome в Тбилиси" loading="lazy" />
@@ -477,6 +484,13 @@
               <circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/>
             </svg>
             <span data-i18n="cta_instagram">Наши работы в Instagram</span>
+          </a>
+          <a class="cta__button cta__button--channel" href="https://t.me/handyhome_remont" target="_blank" rel="noopener noreferrer">
+            <svg class="cta__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#29A9EA"/>
+              <path fill="#FFFFFF" d="M18.384 8.859 6.977 12.831c-.786.276-.775.679-.141.863l3.194.966.912 2.898c.145.462.29.71.57.71.267 0 .384-.127.529-.279l1.373-1.317 2.938 2.171c.541.323.93.157 1.067-.502l1.933-9.11c.202-.865-.312-1.243-.968-.995z"/>
+            </svg>
+            <span data-i18n="cta_channel">Наш Telegram-канал</span>
           </a>
         </div>
       </div>
@@ -739,6 +753,7 @@
         cta_telegram: "Оставить заявку в Telegram",
         cta_whatsapp: "Написать в WhatsApp",
         cta_instagram: "Наши работы в Instagram",
+        cta_channel: "Наш Telegram-канал",
         services_title: "Что мы делаем",
         svc_plumbing_title: "Сантехнические работы",
         svc_plumbing_text: "Ремонт и установка сантехники, замена кранов и смесителей, устранение протечек и засоров, монтаж труб, водопровода и канализации. Установка унитазов, раковин, ванн, душевых кабин, бойлеров.",
@@ -789,6 +804,7 @@
         cta_telegram: "Message us on Telegram",
         cta_whatsapp: "Message us on WhatsApp",
         cta_instagram: "Our work on Instagram",
+        cta_channel: "Our Telegram channel",
         services_title: "What we do",
         svc_plumbing_title: "Plumbing",
         svc_plumbing_text: "Repair and installation of plumbing, replacing taps and mixers, fixing leaks and blockages, pipe, water and sewage work. Installing toilets, sinks, bathtubs, shower cabins and boilers.",
@@ -839,6 +855,7 @@
         cta_telegram: "დაგვიკავშირდით Telegram-ში",
         cta_whatsapp: "დაგვიწერეთ WhatsApp-ში",
         cta_instagram: "ჩვენი სამუშაოები Instagram-ზე",
+        cta_channel: "ჩვენი Telegram-არხი",
         services_title: "რას ვაკეთებთ",
         svc_plumbing_title: "სანტექნიკური სამუშაოები",
         svc_plumbing_text: "სანტექნიკის შეკეთება და მონტაჟი, ონკანებისა და მიქსერების შეცვლა, გაჟონვისა და გაჭედვის აღმოფხვრა, მილების, წყალმომარაგებისა და კანალიზაციის სამუშაოები. ტუალეტების, ნიჟარების, აბაზანების, საშხაპეების და ბოილერების მონტაჟი.",
@@ -986,10 +1003,10 @@
     (function () {
       var ua = navigator.userAgent || '';
       if (!/Android/i.test(ua) || !/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) return;
-      document.querySelectorAll('a[href="https://t.me/handy_home_bot"]').forEach(function (a) {
+      document.querySelectorAll('a[href^="https://t.me/"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
           e.preventDefault();
-          location.href = 'intent://t.me/handy_home_bot#Intent;scheme=https;package=com.android.chrome;end';
+          location.href = 'intent://' + a.getAttribute('href').replace('https://', '') + '#Intent;scheme=https;package=com.android.chrome;end';
         });
       });
     })();
@@ -1018,11 +1035,12 @@
       function close() { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); }
       document.getElementById('ios-close').addEventListener('click', close);
       modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+      var target = 'https://t.me/handy_home_bot';
       document.getElementById('ios-safari').addEventListener('click', function () {
-        window.location.href = 'x-safari-https://t.me/handy_home_bot';
+        window.location.href = 'x-safari-' + target;
       });
-      document.querySelectorAll('a[href="https://t.me/handy_home_bot"]').forEach(function (a) {
-        a.addEventListener('click', function (e) { e.preventDefault(); open(); });
+      document.querySelectorAll('a[href^="https://t.me/"]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); target = a.getAttribute('href'); open(); });
       });
     })();
   </script>
